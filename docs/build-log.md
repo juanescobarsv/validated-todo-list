@@ -36,3 +36,7 @@
 ## PR: docs (2026-12-02)
 
 README rewritten to the factory template (At a glance, measured results, key decisions, trade-offs, run-locally), plus LICENSE (MIT), SECURITY.md, dependabot (npm and github-actions, weekly, grouped), llms.txt, docs/decisions.md (ADR-001 to 004), CLAUDE.md, docs/operating-protocol.md and an empty docs/decision-log.tsv. The registry has no `live_url` for this repo, so no homepage is set in package.json. The package name was renamed from `react-todo-list-challenge` to `validated-todo-list`. The "Poteto-mode" section named in the scope does not exist in the factory CLAUDE.md; the operating protocol file was copied instead.
+
+## PR: demo GIF (2026-12-02)
+
+`npm run demo:gif` builds the app, serves the production build with `vite preview`, drives it with Playwright (all non-local requests aborted, clock fixed to 2030-01-15) and encodes 8 frames with pinned `gifenc` 1.0.3 and `pngjs` 7.0.0. Output: docs/demo.gif (7.5 s, about 163 kB) and two screenshots. No feature was planned, so the UI is final for this run.

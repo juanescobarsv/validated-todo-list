@@ -1,6 +1,10 @@
 # React To Do List: validated task manager
 
-> Private repository. There is no hosted demo; the screenshots and demo GIF will be added to this README once the UI is final.
+> Private repository. There is no hosted demo; the GIF and screenshots below, captured from the production build, are the demo.
+
+![Demo: submitting the empty form shows inline validation errors, then two tasks are added, searched by assignee, and the delete confirmation dialog is opened and cancelled](docs/demo.gif)
+
+Static fallback: [docs/screenshots/task-list.png](docs/screenshots/task-list.png)
 
 ## At a glance
 
@@ -15,7 +19,7 @@
 
 ## Contents
 
-[Why this exists](#why-this-exists) · [Features](#features) · [Architecture](#architecture) · [Key decisions](#key-decisions-why-x-over-y) · [Tech stack](#tech-stack) · [Quality](#quality) · [Built with agents](#built-with-agents) · [Run locally](#run-locally-in-under-5-minutes) · [Trade-offs](#trade-offs-and-what-i-would-do-next) · [Author](#author)
+[Why this exists](#why-this-exists) · [Features](#features) · [Screenshots](#screenshots) · [Architecture](#architecture) · [Key decisions](#key-decisions-why-x-over-y) · [Tech stack](#tech-stack) · [Quality](#quality) · [Built with agents](#built-with-agents) · [Run locally](#run-locally-in-under-5-minutes) · [Trade-offs](#trade-offs-and-what-i-would-do-next) · [Author](#author)
 
 ## Why this exists
 
@@ -29,6 +33,14 @@ A small task manager is a good place to practise form handling: five fields with
 - Search by task name or assignee, case-insensitive.
 - Confirmation dialog before deleting; Escape cancels and focus returns to where it was.
 - Tasks survive page reloads (stored in `localStorage`; corrupt stored data is ignored).
+
+## Screenshots
+
+![The To Do List page with the empty Add New Task form above a Task List: Pending section holding two tasks, Write the report (Urgent) and Deploy the service (Normal)](docs/screenshots/task-list.png)
+
+![The Add New Task form after submitting it empty, with a red inline error under each of the task name, priority, story points and assignee fields](docs/screenshots/validation-errors.png)
+
+Regenerate the GIF and screenshots with `npm run demo:gif` (builds the app, serves it, blocks all non-local requests, fixes the clock to 2030-01-15, uses a pinned `gifenc` and `pngjs`).
 
 ## Architecture
 
@@ -71,7 +83,7 @@ GitHub Actions currently does not start jobs on this account (billing), so these
 
 ## Built with agents
 
-Polish work was done by an automated coding agent in small pull requests (tests and CI, types and accessibility, docs; a demo GIF is planned), each reviewed by a separate reviewer agent before merge: the tests PR went through 2 review rounds, the hygiene PR through 2. Details in [docs/build-log.md](docs/build-log.md).
+Polish work was done by an automated coding agent in four small pull requests (tests and CI, types and accessibility, docs, demo assets), each reviewed by a separate reviewer agent before merge: the tests PR went through 2 review rounds, the hygiene PR through 2. Details in [docs/build-log.md](docs/build-log.md).
 
 ## Run locally in under 5 minutes
 
@@ -89,6 +101,7 @@ Checks:
 ```bash
 npm run typecheck && npm run lint && npm run test:coverage && npm run build
 npx playwright install chromium && npm run test:e2e
+npm run demo:gif   # regenerate docs/demo.gif and docs/screenshots
 ```
 
 ## Trade-offs and what I would do next

@@ -92,6 +92,12 @@ Requires Node 22 and npm.
 ```bash
 git clone https://github.com/juanescobarsv/validated-todo-list.git
 cd validated-todo-list
+docker compose up --build   # production build on http://localhost:8080, no Node or secrets needed
+```
+
+Or run the dev server:
+
+```bash
 npm ci
 npm run dev        # http://localhost:5173
 ```

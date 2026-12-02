@@ -13,7 +13,8 @@ Static fallback: [docs/screenshots/task-list.png](docs/screenshots/task-list.png
 - **Key capabilities:** schema-validated task form, pending and completed views, search by name or assignee, delete confirmation dialog, persistence in the browser.
 - **Tech stack:** React 19, TypeScript (strict), Vite 6, React Hook Form 7, Zod 3, plain CSS, Vitest 3, Testing Library, Playwright, ESLint, Prettier, npm.
 - **Results (measured, 2026-12-02):** 31 unit and component tests passing; 100% statement/line/function and 98.7% branch coverage; 1 Playwright end-to-end flow on the production build; production bundle 274 kB JS (82.7 kB gzip). Reproduce with `npm run test:coverage`, `npm run test:e2e` and `npm run build`.
-- **Status and version:** 0.0.0 (not released), 2026-12-02.
+- **Status and version:** 1.0.0, 2026-12-02.
+- **CI:** GitHub Actions was unavailable at release time; release gated by local checks on 2026-12-02.
 - **Data:** Local only. Tasks live in the browser's `localStorage`; nothing is sent anywhere.
 - **Where to look:** [Decisions](docs/decisions.md) · [Build log](docs/build-log.md)
 

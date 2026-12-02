@@ -135,4 +135,42 @@ describe("App", () => {
     ).not.toBeInTheDocument();
     expect(JSON.parse(localStorage.getItem("tasks") ?? "[]")).toHaveLength(0);
   });
+
+  it("starts empty when localStorage holds corrupt data", () => {
+    localStorage.setItem("tasks", "{not json");
+    render(<App />);
+    expect(screen.getByText("No tasks found!")).toBeInTheDocument();
+  });
+
+  it("starts empty when localStorage holds a non-array value", () => {
+    localStorage.setItem("tasks", '{"a":1}');
+    render(<App />);
+    expect(screen.getByText("No tasks found!")).toBeInTheDocument();
+  });
+
+  it("marks invalid fields and links them to their error message", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: "Add Task" }));
+    const name = screen.getByLabelText("Task Name:");
+    expect(name).toHaveAttribute("aria-invalid", "true");
+    expect(name).toHaveAccessibleDescription(
+      "Task Name must be at least 5 characters."
+    );
+  });
+
+  it("exposes the delete confirmation as a dialog, focuses Cancel and closes on Escape", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await addTask(user);
+    const deleteButton = await screen.findByRole("button", { name: "Delete" });
+    await user.click(deleteButton);
+    expect(
+      screen.getByRole("dialog", { name: "Confirm Deletion" })
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(deleteButton).toHaveFocus();
+  });
 });

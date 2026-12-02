@@ -18,6 +18,16 @@
 
 ## Branch ledger
 
-| Branch          | PR      | Status      |
-| --------------- | ------- | ----------- |
-| polish/tests-ci | pending | in progress |
+| Branch               | PR      | Status      |
+| -------------------- | ------- | ----------- |
+| polish/tests-ci      | #2      | merged      |
+| polish/types-hygiene | pending | in progress |
+
+## PR: types and hygiene (2026-12-02)
+
+- Fixed the due-date bug: the schema now compares local `YYYY-MM-DD` strings, so today is accepted in every timezone (tests pass under UTC, Pacific/Auckland, America/Los_Angeles).
+- `localStorage` load no longer crashes the app on corrupt or non-array data.
+- Accessibility: invalid fields carry `aria-invalid` and `aria-describedby`; errors use `role="alert"`; the search input has an accessible name; the delete confirmation is a `role="dialog"` with `aria-modal`, focuses Cancel, closes on Escape and returns focus to the opener; the empty state is `role="status"`.
+- Removed the commented-out StrictMode wrapper by enabling StrictMode (dev-only double render, no visible change).
+- TypeScript was already `strict`; the app has no GraphQL or network layer, so there are no operations to type. Zod infers the form types.
+- Not done: using a real button for cards, colour-contrast changes (would alter the original design, ADR-001).

@@ -22,15 +22,28 @@ const TaskForm = ({
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="form-group">
           <label htmlFor="taskName">Task Name:</label>
-          <input id="taskName" {...register("taskName")} />
+          <input
+            id="taskName"
+            aria-invalid={errors.taskName ? true : undefined}
+            aria-describedby={errors.taskName ? "taskName-error" : undefined}
+            {...register("taskName")}
+          />
           {errors.taskName && (
-            <span className="error">{errors.taskName.message}</span>
+            <span id="taskName-error" role="alert" className="error">
+              {errors.taskName.message}
+            </span>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor="priority">Priority:</label>
-          <select id="priority" defaultValue="" {...register("priority")}>
+          <select
+            id="priority"
+            defaultValue=""
+            aria-invalid={errors.priority ? true : undefined}
+            aria-describedby={errors.priority ? "priority-error" : undefined}
+            {...register("priority")}
+          >
             <option value="" disabled>
               Select Priority
             </option>
@@ -40,31 +53,58 @@ const TaskForm = ({
             <option value="Low">Low</option>
           </select>
           {errors.priority && (
-            <span className="error">{errors.priority.message}</span>
+            <span id="priority-error" role="alert" className="error">
+              {errors.priority.message}
+            </span>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor="storyPoints">Story Points (Effort 1-20):</label>
-          <input id="storyPoints" type="number" {...register("storyPoints")} />
+          <input
+            id="storyPoints"
+            type="number"
+            aria-invalid={errors.storyPoints ? true : undefined}
+            aria-describedby={
+              errors.storyPoints ? "storyPoints-error" : undefined
+            }
+            {...register("storyPoints")}
+          />
           {errors.storyPoints && (
-            <span className="error">{errors.storyPoints.message}</span>
+            <span id="storyPoints-error" role="alert" className="error">
+              {errors.storyPoints.message}
+            </span>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor="assignee">Assignee:</label>
-          <input id="assignee" {...register("assignee")} />
+          <input
+            id="assignee"
+            aria-invalid={errors.assignee ? true : undefined}
+            aria-describedby={errors.assignee ? "assignee-error" : undefined}
+            {...register("assignee")}
+          />
           {errors.assignee && (
-            <span className="error">{errors.assignee.message}</span>
+            <span id="assignee-error" role="alert" className="error">
+              {errors.assignee.message}
+            </span>
           )}
         </div>
 
         <div className="form-group">
           <label htmlFor="dueDate">Due Date:</label>
-          <input id="dueDate" type="date" {...register("dueDate")} />
+          <input
+            id="dueDate"
+            type="date"
+            aria-invalid={errors.dueDate ? true : undefined}
+            aria-describedby={errors.dueDate ? "dueDate-error" : undefined}
+            {...register("dueDate")}
+          />
           {errors.dueDate && (
-            <span className="error">{errors.dueDate.message}</span>
+            <span id="dueDate-error" role="alert" className="error">
+              {errors.dueDate.message}
+            </span>
           )}
         </div>
 

@@ -18,6 +18,15 @@ export interface Task extends TaskFormData {
   completed: boolean;
 }
 
+function loadTasks(): Task[] {
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem("tasks") ?? "[]");
+    return Array.isArray(parsed) ? (parsed as Task[]) : [];
+  } catch {
+    return [];
+  }
+}
+
 function App() {
   const {
     register,
@@ -27,8 +36,7 @@ function App() {
   } = useForm<TaskFormData>({ resolver: zodResolver(tasksSchema) });
 
   const [tasks, setTasks] = useState<Task[]>(() => {
-    const savedTasks = localStorage.getItem("tasks");
-    return savedTasks ? JSON.parse(savedTasks) : [];
+    return loadTasks();
   });
   const [searchTerm, setSearchTerm] = useState("");
   const [showCompleted, setShowCompleted] = useState(false);

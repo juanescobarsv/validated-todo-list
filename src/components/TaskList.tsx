@@ -26,6 +26,7 @@ const TaskList = ({
       <div className="search-and-filter">
         <input
           type="text"
+          aria-label="Search tasks"
           placeholder="Search by name or assignee:"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
@@ -41,7 +42,7 @@ const TaskList = ({
       </div>
 
       {tasks.length === 0 ? (
-        <p>No tasks found!</p>
+        <p role="status">No tasks found!</p>
       ) : (
         <ul className="task-list">
           {tasks.map((task) => (

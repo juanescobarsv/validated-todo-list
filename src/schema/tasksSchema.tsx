@@ -1,5 +1,12 @@
 import { z } from "zod";
 
+/** Today as a local YYYY-MM-DD string (the format of <input type="date">), independent of the timezone. */
+const todayLocalIso = () => {
+  const d = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+};
+
 export const tasksSchema = z.object({
   taskName: z
     .string()
@@ -24,16 +31,9 @@ export const tasksSchema = z.object({
       message: "Assignee must contain only letters and spaces.",
     })
     .min(1, { message: "Assignee is required." }),
-  dueDate: z.string().refine(
-    (dateString) => {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const selectedDate = new Date(dateString);
-      selectedDate.setHours(0, 0, 0, 0);
-      return selectedDate >= today;
-    },
-    { message: "Due Date must be a valid date in the future." }
-  ),
+  dueDate: z.string().refine((dateString) => dateString >= todayLocalIso(), {
+    message: "Due Date must be a valid date in the future.",
+  }),
 });
 
 export type TaskFormData = z.infer<typeof tasksSchema>;

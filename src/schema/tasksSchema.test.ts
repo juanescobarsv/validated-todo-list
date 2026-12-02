@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { tasksSchema } from "./tasksSchema";
 import { isoDate } from "../test/dates";
 
@@ -17,6 +17,27 @@ const messageFor = (input: object, field: string) => {
 };
 
 describe("tasksSchema", () => {
+  afterEach(() => vi.useRealTimers());
+
+  it("accepts today as a due date, even just after local midnight", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2030, 0, 15, 0, 5));
+    expect(
+      tasksSchema.safeParse({ ...valid(), dueDate: "2030-01-15" }).success
+    ).toBe(true);
+    expect(
+      tasksSchema.safeParse({ ...valid(), dueDate: "2030-01-14" }).success
+    ).toBe(false);
+  });
+
+  it("accepts today as a due date late in the evening", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(2030, 0, 15, 23, 55));
+    expect(
+      tasksSchema.safeParse({ ...valid(), dueDate: "2030-01-15" }).success
+    ).toBe(true);
+  });
+
   it("accepts a valid task and coerces story points to a number", () => {
     const result = tasksSchema.parse(valid());
     expect(result.storyPoints).toBe(5);

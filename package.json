@@ -1,7 +1,24 @@
 {
-  "name": "react-todo-list-challenge",
+  "name": "validated-todo-list",
   "private": true,
   "version": "0.0.0",
+  "description": "Client-side to-do app with schema-validated forms (React Hook Form + Zod) and localStorage persistence.",
+  "license": "MIT",
+  "author": "Juan Escobar",
+  "keywords": [
+    "react",
+    "typescript",
+    "vite",
+    "react-hook-form",
+    "zod",
+    "form-validation",
+    "vitest",
+    "playwright"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juanescobarsv/validated-todo-list.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -21,7 +21,8 @@
 | Branch               | PR      | Status      |
 | -------------------- | ------- | ----------- |
 | polish/tests-ci      | #2      | merged      |
-| polish/types-hygiene | pending | in progress |
+| polish/types-hygiene | #3      | merged      |
+| polish/docs          | pending | in progress |
 
 ## PR: types and hygiene (2026-12-02)
 
@@ -31,3 +32,7 @@
 - Removed the commented-out StrictMode wrapper by enabling StrictMode (dev-only double render, no visible change).
 - TypeScript was already `strict`; the app has no GraphQL or network layer, so there are no operations to type. Zod infers the form types.
 - Not done: using a real button for cards, colour-contrast changes (would alter the original design, ADR-001).
+
+## PR: docs (2026-12-02)
+
+README rewritten to the factory template (At a glance, measured results, key decisions, trade-offs, run-locally), plus LICENSE (MIT), SECURITY.md, dependabot (npm and github-actions, weekly, grouped), llms.txt, docs/decisions.md (ADR-001 to 004), CLAUDE.md, docs/operating-protocol.md and an empty docs/decision-log.tsv. The registry has no `live_url` for this repo, so no homepage is set in package.json. The package name was renamed from `react-todo-list-challenge` to `validated-todo-list`. The "Poteto-mode" section named in the scope does not exist in the factory CLAUDE.md; the operating protocol file was copied instead.

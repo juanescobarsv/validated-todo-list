@@ -1,6 +1,6 @@
 # React To Do List: validated task manager
 
-> Private repository. There is no hosted demo; the GIF and screenshots below, captured from the production build, are the demo.
+> Live demo: https://react-todo-list-challenge-ashy.vercel.app. The GIF and screenshots below, captured from the production build, show the same flow.
 
 ![Demo: submitting the empty form shows inline validation errors, then two tasks are added, searched by assignee, and the delete confirmation dialog is opened and cancelled](docs/demo.gif)
 

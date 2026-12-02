@@ -12,3 +12,7 @@ src/react-app-env.d.ts
 src/serviceWorkerRegistration.ts
 src/setupTests.ts
 src/reportWebVitals.ts
+coverage
+playwright-report
+test-results
+package-lock.json

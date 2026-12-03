@@ -40,3 +40,11 @@ README rewritten to the factory template (At a glance, measured results, key dec
 ## PR: demo GIF (2026-12-02)
 
 `npm run demo:gif` builds the app, serves the production build with `vite preview`, drives it with Playwright (all non-local requests aborted, clock fixed to 2030-01-15) and encodes 8 frames with pinned `gifenc` 1.0.3 and `pngjs` 7.0.0. Output: docs/demo.gif (7.5 s, about 163 kB) and two screenshots. No feature was planned, so the UI is final for this run.
+
+## PR: accessibility and SEO polish (2026-12-02)
+
+- Lighthouse mobile on the production build, 3 runs each, measured locally on a plain static server: accessibility 95 to 100, SEO 90 to 100; performance 95, best practices 100 and LCP 2.4 s unchanged.
+- One contrast failure: the Add button background `#007bff` became `#0062cc`. This supersedes the earlier "not done: colour-contrast changes" note: it is the only visible change and it is what WCAG AA needs for white text on that button.
+- `index.html` gets a meta description.
+- Not done: the remaining performance audits (render-blocking CSS, cache lifetime, text compression, unused JavaScript) are mostly artifacts of the plain local server or need larger changes.
+- Gates, local only (GitHub Actions is billing-blocked): typecheck, lint, 31 unit tests, build, e2e.

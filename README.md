@@ -124,4 +124,4 @@ npm run demo:gif   # regenerate docs/demo.gif and docs/screenshots
 
 - GitHub: https://github.com/juanescobarSV
 - LinkedIn: https://www.linkedin.com/in/juanescobarsv/
-- Other projects (private repositories): pr-review-copilot (pull-request review assistant), churn-radar (customer churn analysis), teamboard-saas (team board SaaS), kanban-graphql-board (task board with GraphQL and Apollo Client), storefront-fake-checkout (storefront with a simulated checkout).
+- Other projects: pr-review-copilot (pull-request review assistant), churn-radar (customer churn analysis), teamboard-saas (team board SaaS), kanban-graphql-board (task board with GraphQL and Apollo Client), storefront-fake-checkout (storefront with a simulated checkout).

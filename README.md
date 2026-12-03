@@ -1,6 +1,6 @@
 # React To Do List: validated task manager
 
-> Live demo: https://react-todo-list-challenge-ashy.vercel.app. The GIF and screenshots below, captured from the production build, show the same flow.
+> Public repository. Live demo: https://react-todo-list-challenge-ashy.vercel.app (public). The GIF and screenshots below, captured from the production build, show the same flow.
 
 ![Demo: submitting the empty form shows inline validation errors, then two tasks are added, searched by assignee, and the delete confirmation dialog is opened and cancelled](docs/demo.gif)
 
@@ -128,4 +128,13 @@ The written trail of every merged pull request is in [docs/pr-history.md](docs/p
 
 - GitHub: https://github.com/juanescobarSV
 - LinkedIn: https://www.linkedin.com/in/juanescobarsv/
-- Other projects: pr-review-copilot (pull-request review assistant), churn-radar (customer churn analysis), teamboard-saas (team board SaaS), kanban-graphql-board (task board with GraphQL and Apollo Client), storefront-fake-checkout (storefront with a simulated checkout).
+- Other projects (all public):
+  - https://github.com/juanescobarsv/agent-orchestrator
+  - https://github.com/juanescobarsv/pr-review-copilot
+  - https://github.com/juanescobarsv/churn-radar
+  - https://github.com/juanescobarsv/field-copilot-mobile
+  - https://github.com/juanescobarsv/mcp-gateway
+  - https://github.com/juanescobarsv/teamboard-saas
+  - https://github.com/juanescobarsv/storefront-fake-checkout
+  - https://github.com/juanescobarsv/rick-and-morty-registry
+  - https://github.com/juanescobarsv/kanban-graphql-board

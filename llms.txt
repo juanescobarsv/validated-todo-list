@@ -2,7 +2,8 @@
 
 > A client-side to-do app where every task goes through a Zod-validated React Hook Form. Tasks persist in the browser's localStorage. No backend, no network calls.
 
-Repository: https://github.com/juanescobarsv/validated-todo-list
+Repository (public): https://github.com/juanescobarsv/validated-todo-list
+Live demo: https://react-todo-list-challenge-ashy.vercel.app
 Stack: React 19, TypeScript (strict), Vite 6, React Hook Form 7, Zod 3, Vitest 3, Testing Library, Playwright, ESLint, Prettier.
 Features: validated task form (name, priority, story points, assignee, due date), pending/completed views, search by name or assignee, delete confirmation dialog, localStorage persistence.
 Results (2026-12-02): 31 unit/component tests, 100% statement and line coverage, 98.7% branch coverage; 1 Playwright e2e flow on the production build.

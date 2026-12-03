@@ -27,10 +27,10 @@ export const tasksSchema = z.object({
     .max(20, { message: "Story Points must be at most 20." }),
   assignee: z
     .string()
+    .min(1, { message: "Assignee is required." })
     .regex(/^[a-zA-Z\s]+$/, {
       message: "Assignee must contain only letters and spaces.",
-    })
-    .min(1, { message: "Assignee is required." }),
+    }),
   dueDate: z.string().refine((dateString) => dateString >= todayLocalIso(), {
     message: "Due Date must be a valid date in the future.",
   }),

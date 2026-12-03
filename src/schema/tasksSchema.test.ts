@@ -49,6 +49,15 @@ describe("tasksSchema", () => {
     );
   });
 
+  it("says the assignee is required when it is empty, not that it has bad characters", () => {
+    expect(messageFor({ ...valid(), assignee: "" }, "assignee")).toBe(
+      "Assignee is required."
+    );
+    expect(messageFor({ ...valid(), assignee: "R2-D2" }, "assignee")).toBe(
+      "Assignee must contain only letters and spaces."
+    );
+  });
+
   it("rejects an empty due date", () => {
     expect(messageFor({ ...valid(), dueDate: "" }, "dueDate")).toBeDefined();
   });

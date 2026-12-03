@@ -118,6 +118,10 @@ npm run demo:gif   # regenerate docs/demo.gif and docs/screenshots
 - A full accessibility audit and Lighthouse numbers have not been run.
 - Major dependency upgrades (Vite, React tooling) are left for a separate reviewed change.
 
+## Pull request history
+
+The written trail of every merged pull request is in [docs/pr-history.md](docs/pr-history.md).
+
 ## Author
 
 **Juan Escobar**

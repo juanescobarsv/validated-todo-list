@@ -1,6 +1,7 @@
 # Validated Todo List
 
 > A client-side to-do app where every task goes through a Zod-validated React Hook Form. Tasks persist in the browser's localStorage. No backend, no network calls.
+Portfolio with all projects: https://juanescobar.vercel.app
 
 Repository (public): https://github.com/juanescobarsv/validated-todo-list
 Live demo: https://react-todo-list-challenge-ashy.vercel.app

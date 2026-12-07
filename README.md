@@ -4,6 +4,8 @@
 
 ![Demo: submitting the empty form shows inline validation errors, then two tasks are added, searched by assignee, and the delete confirmation dialog is opened and cancelled](docs/demo.gif)
 
+> **Portfolio:** this is one of ten projects. Case studies, architecture diagrams and proof for all of them: https://juanescobar.vercel.app
+
 Static fallback: [docs/screenshots/task-list.png](docs/screenshots/task-list.png)
 
 ## At a glance
@@ -126,6 +128,7 @@ The written trail of every merged pull request is in [docs/pr-history.md](docs/p
 
 **Juan Escobar**
 
+- Portfolio: https://juanescobar.vercel.app
 - GitHub: https://github.com/juanescobarSV
 - LinkedIn: https://www.linkedin.com/in/juanescobarsv/
 - Other projects (all public):

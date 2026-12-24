@@ -46,5 +46,5 @@ README rewritten (At a glance, measured results, key decisions, trade-offs, run-
 - Tasks read from `localStorage` are checked one by one with `storedTaskSchema`; malformed items are dropped. An item such as `{}` crashed the app before.
 - Zod 3 to 4 clears the only production advisory (GHSA-mrhx-c7xc-m3w5). It adds bundle size: 274 kB (82.7 kB gzip) became 310 kB (96 kB gzip). `@hookform/resolvers` moved to 5.9 for the Zod 4 types.
 - React Hook Form stays locked at 7.56.4: with 7.94.0 the unit test that adds two tasks in a row fails on the second one. Not investigated further.
-- `npm audit`: 0 in production dependencies; 14 left in dev tooling, which need major upgrades.
+- `npm audit`: 0 in production dependencies; 13 left in dev tooling, which need major upgrades.
 - One name everywhere: Validated Todo List. Internal agent protocol files removed. GitHub Actions runs again, so the notes that said otherwise are gone.

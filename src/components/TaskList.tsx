@@ -1,4 +1,4 @@
-import type { Task } from "../App";
+import type { Task } from "../schema/tasksSchema";
 import TaskItem from "./TaskItem";
 
 interface TaskListProps {

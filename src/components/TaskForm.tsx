@@ -1,10 +1,10 @@
 import type { UseFormRegister, FieldErrors } from "react-hook-form";
-import type { TaskFormData } from "../schema/tasksSchema";
+import type { TaskFormData, TaskFormInput } from "../schema/tasksSchema";
 
 interface TaskFormProps {
   onSubmit: (data: TaskFormData) => void;
-  register: UseFormRegister<TaskFormData>;
-  errors: FieldErrors<TaskFormData>;
+  register: UseFormRegister<TaskFormInput>;
+  errors: FieldErrors<TaskFormInput>;
   handleSubmit: (
     cb: (data: TaskFormData) => void
   ) => (e?: React.BaseSyntheticEvent) => Promise<void>;

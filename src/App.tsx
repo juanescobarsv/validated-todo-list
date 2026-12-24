@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { tasksSchema } from "./schema/tasksSchema";
-import type { TaskFormData } from "./schema/tasksSchema";
+import { storedTaskSchema, tasksSchema } from "./schema/tasksSchema";
+import type { Task, TaskFormData, TaskFormInput } from "./schema/tasksSchema";
 
 import TaskForm from "./components/TaskForm";
 import TaskList from "./components/TaskList";
@@ -13,15 +13,14 @@ import "./styles/TaskForm.css";
 import "./styles/TaskItem.css";
 import "./styles/TaskList.css";
 
-export interface Task extends TaskFormData {
-  id: string;
-  completed: boolean;
-}
-
 function loadTasks(): Task[] {
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem("tasks") ?? "[]");
-    return Array.isArray(parsed) ? (parsed as Task[]) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.flatMap((item) => {
+      const result = storedTaskSchema.safeParse(item);
+      return result.success ? [result.data] : [];
+    });
   } catch {
     return [];
   }
@@ -33,7 +32,9 @@ function App() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<TaskFormData>({ resolver: zodResolver(tasksSchema) });
+  } = useForm<TaskFormInput, unknown, TaskFormData>({
+    resolver: zodResolver(tasksSchema),
+  });
 
   const [tasks, setTasks] = useState<Task[]>(() => {
     return loadTasks();
@@ -92,7 +93,7 @@ function App() {
 
   return (
     <div className="container">
-      <h1>To Do List</h1>
+      <h1>Validated Todo List</h1>
       <TaskForm
         onSubmit={onSubmit}
         register={register}

@@ -10,12 +10,11 @@ const todayLocalIso = () => {
 export const tasksSchema = z.object({
   taskName: z
     .string()
+    .trim()
     .min(5, { message: "Task Name must be at least 5 characters." })
     .max(30, { message: "Task Name must be at most 30 characters." }),
   priority: z.enum(["Urgent", "High", "Normal", "Low"], {
-    errorMap: () => ({
-      message: "Priority must be one of: Urgent, High, Normal, Low.",
-    }),
+    error: "Priority must be one of: Urgent, High, Normal, Low.",
   }),
   storyPoints: z.coerce
     .number()
@@ -27,13 +26,32 @@ export const tasksSchema = z.object({
     .max(20, { message: "Story Points must be at most 20." }),
   assignee: z
     .string()
+    .trim()
     .min(1, { message: "Assignee is required." })
-    .regex(/^[a-zA-Z\s]+$/, {
-      message: "Assignee must contain only letters and spaces.",
+    .regex(/^(?=.*\p{L})[\p{L}\p{M} .'’-]+$/u, {
+      message:
+        "Assignee can only contain letters, spaces, hyphens, apostrophes and periods.",
     }),
   dueDate: z.string().refine((dateString) => dateString >= todayLocalIso(), {
     message: "Due Date must be a valid date in the future.",
   }),
 });
 
-export type TaskFormData = z.infer<typeof tasksSchema>;
+export type TaskFormInput = z.input<typeof tasksSchema>;
+export type TaskFormData = z.output<typeof tasksSchema>;
+
+/**
+ * A task as saved in localStorage. The form rules are not repeated here: a
+ * saved task stays valid after its due date passes or the form rules change.
+ */
+export const storedTaskSchema = z.object({
+  id: z.string(),
+  taskName: z.string(),
+  priority: tasksSchema.shape.priority,
+  storyPoints: z.number(),
+  assignee: z.string(),
+  dueDate: z.string(),
+  completed: z.boolean(),
+});
+
+export type Task = z.output<typeof storedTaskSchema>;

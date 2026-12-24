@@ -8,21 +8,12 @@
 - Tests: none existed.
 - README claims checked against code: Vite + TypeScript, React Hook Form, Zod, localStorage persistence are all true. The README did not mention search, the completed filter, or the delete confirmation modal (all present) and gave no run instructions.
 - Known bug found while writing tests: a due date of today is rejected in timezones behind UTC (`new Date("YYYY-MM-DD")` is parsed as UTC). Not covered by a test in the tests-and-CI PR (an `it.fails` test would itself depend on the machine timezone); fixed with a timezone-pinned test in the types-and-hygiene PR.
-- The registry entry for this slug listed Apollo Client, GraphQL and a live demo URL; none of these exist in this repo (copied from another project). Corrected in the registry.
 
 ## Decisions
 
 - ADR-001: keep the original design (it follows an external design brief); no restyle.
 - ADR-002: keep npm as the package manager (the repo already uses it).
 - ADR-003: Vitest 3 + jsdom + Testing Library; one Playwright e2e against the production build (`vite preview`). The app has no network layer, so the e2e aborts any non-local request to prove it.
-
-## Branch ledger
-
-| Branch               | PR      | Status      |
-| -------------------- | ------- | ----------- |
-| polish/tests-ci      | #2      | merged      |
-| polish/types-hygiene | #3      | merged      |
-| polish/docs          | pending | in progress |
 
 ## PR: types and hygiene (2026-12-02)
 
@@ -35,7 +26,7 @@
 
 ## PR: docs (2026-12-02)
 
-README rewritten to the factory template (At a glance, measured results, key decisions, trade-offs, run-locally), plus LICENSE (MIT), SECURITY.md, dependabot (npm and github-actions, weekly, grouped), llms.txt, docs/decisions.md (ADR-001 to 004), CLAUDE.md, docs/operating-protocol.md and an empty docs/decision-log.tsv. The registry has no `live_url` for this repo, so no homepage is set in package.json. The package name was renamed from `react-todo-list-challenge` to `validated-todo-list`. The "Poteto-mode" section named in the scope does not exist in the factory CLAUDE.md; the operating protocol file was copied instead.
+README rewritten (At a glance, measured results, key decisions, trade-offs, run-locally), plus LICENSE (MIT), SECURITY.md, dependabot (npm and github-actions, weekly, grouped), llms.txt, docs/decisions.md (ADR-001 to 004) and CLAUDE.md. The package name was renamed from `react-todo-list-challenge` to `validated-todo-list`.
 
 ## PR: demo GIF (2026-12-02)
 
@@ -48,3 +39,12 @@ README rewritten to the factory template (At a glance, measured results, key dec
 - `index.html` gets a meta description.
 - Not done: the remaining performance audits (render-blocking CSS, cache lifetime, text compression, unused JavaScript) are mostly artifacts of the plain local server or need larger changes.
 - Gates, local only (GitHub Actions is billing-blocked): typecheck, lint, 31 unit tests, build, e2e.
+
+## PR: audit fixes (2026-12-24)
+
+- Validation: task name and assignee are trimmed, so whitespace-only values are rejected; the assignee accepts letters in any script plus spaces, hyphens, apostrophes and periods ("José Núñez" was rejected before).
+- Tasks read from `localStorage` are checked one by one with `storedTaskSchema`; malformed items are dropped. An item such as `{}` crashed the app before.
+- Zod 3 to 4 clears the only production advisory (GHSA-mrhx-c7xc-m3w5). It adds bundle size: 274 kB (82.7 kB gzip) became 310 kB (96 kB gzip). `@hookform/resolvers` moved to 5.9 for the Zod 4 types.
+- React Hook Form stays locked at 7.56.4: with 7.94.0 the unit test that adds two tasks in a row fails on the second one. Not investigated further.
+- `npm audit`: 0 in production dependencies; 14 left in dev tooling, which need major upgrades.
+- One name everywhere: Validated Todo List. Internal agent protocol files removed. GitHub Actions runs again, so the notes that said otherwise are gone.

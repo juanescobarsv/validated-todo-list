@@ -1,4 +1,6 @@
-# React To Do List: validated task manager
+# Validated Todo List
+
+[![CI](https://github.com/juanescobarsv/validated-todo-list/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/juanescobarsv/validated-todo-list/actions/workflows/ci.yml)
 
 > Public repository. Live demo: https://react-todo-list-challenge-ashy.vercel.app (public). The GIF and screenshots below, captured from the production build, show the same flow.
 
@@ -13,10 +15,10 @@ Static fallback: [docs/screenshots/task-list.png](docs/screenshots/task-list.png
 - **What it is:** A client-side to-do list where every new task is validated by a schema before it is saved.
 - **Problem it solves:** Shows how to keep form validation rules in one declarative schema, with clear inline errors, instead of scattered conditionals.
 - **Key capabilities:** schema-validated task form, pending and completed views, search by name or assignee, delete confirmation dialog, persistence in the browser.
-- **Tech stack:** React 19, TypeScript (strict), Vite 6, React Hook Form 7, Zod 3, plain CSS, Vitest 3, Testing Library, Playwright, ESLint, Prettier, npm.
-- **Results (measured, 2026-12-02):** 31 unit and component tests passing; 100% statement/line/function and 98.7% branch coverage; 1 Playwright end-to-end flow on the production build; production bundle 274 kB JS (82.7 kB gzip). Reproduce with `npm run test:coverage`, `npm run test:e2e` and `npm run build`.
+- **Tech stack:** React 19, TypeScript (strict), Vite 6, React Hook Form 7, Zod 4, plain CSS, Vitest 3, Testing Library, Playwright, ESLint, Prettier, npm.
+- **Results (measured, 2026-12-24):** 41 unit and component tests passing; 100% statement/line/function and 98.7% branch coverage; 1 Playwright end-to-end flow on the production build; production bundle 310 kB JS (96 kB gzip). Reproduce with `npm run test:coverage`, `npm run test:e2e` and `npm run build`.
 - **Status and version:** 1.0.0, 2026-12-02.
-- **CI:** GitHub Actions was unavailable at release time; release gated by local checks on 2026-12-02.
+- **CI:** GitHub Actions runs format, lint, types, coverage, build and e2e on every push to `main` and every pull request.
 - **Data:** Local only. Tasks live in the browser's `localStorage`; nothing is sent anywhere.
 - **Where to look:** [Decisions](docs/decisions.md) · [Build log](docs/build-log.md)
 
@@ -26,20 +28,21 @@ Static fallback: [docs/screenshots/task-list.png](docs/screenshots/task-list.png
 
 ## Why this exists
 
-A small task manager is a good place to practise form handling: five fields with different rules (length, enum, integer range, letters only, future date) validated consistently and reported next to the field that failed.
+A small task manager is a good place to practise form handling: five fields with different rules (length, enum, integer range, name characters, future date) validated consistently and reported next to the field that failed.
 
 ## Features
 
-- Add tasks with name (5-30 characters), priority (Urgent, High, Normal, Low), story points (whole number 1-20), assignee (letters and spaces) and a due date that is today or later.
+- Add tasks with name (5-30 characters), priority (Urgent, High, Normal, Low), story points (whole number 1-20), assignee (letters in any script, spaces, hyphens, apostrophes and periods) and a due date that is today or later.
+- Task name and assignee are trimmed, so whitespace alone is rejected.
 - Inline error messages linked to their fields for assistive technology.
 - Separate pending and completed views with a toggle.
 - Search by task name or assignee, case-insensitive.
 - Confirmation dialog before deleting; Escape cancels and focus returns to where it was.
-- Tasks survive page reloads (stored in `localStorage`; corrupt stored data is ignored).
+- Tasks survive page reloads (stored in `localStorage`; stored tasks are checked against a schema and malformed ones are dropped).
 
 ## Screenshots
 
-![The To Do List page with the empty Add New Task form above a Task List: Pending section holding two tasks, Write the report (Urgent) and Deploy the service (Normal)](docs/screenshots/task-list.png)
+![The Validated Todo List page with the empty Add New Task form above a Task List: Pending section holding two tasks, Write the report (Urgent) and Deploy the service (Normal)](docs/screenshots/task-list.png)
 
 ![The Add New Task form after submitting it empty, with a red inline error under each of the task name, priority, story points and assignee fields](docs/screenshots/validation-errors.png)
 
@@ -52,7 +55,9 @@ flowchart LR
   Form[TaskForm: React Hook Form] -->|values| Schema[Zod tasksSchema]
   Schema -->|valid Task| App[App state]
   Schema -->|errors| Form
-  App <-->|read on load, write on change| LS[(localStorage)]
+  App -->|write on change| LS[(localStorage)]
+  LS -->|read on load| Stored[Zod storedTaskSchema]
+  Stored -->|valid tasks| App
   App --> List[TaskList / TaskItem]
   List -->|delete| Modal[DeleteModal]
   Modal -->|confirm| App
@@ -74,15 +79,13 @@ All state lives in `App`; there is no backend. See [docs/decisions.md](docs/deci
 
 ## Quality
 
-| Metric                | Value (from real runs, 2026-12-02)                                                                                  |
+| Metric                | Value (from real runs, 2026-12-24)                                                                                  |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Tests / coverage      | 31 tests; 100% statements, lines and functions; 98.7% branches (80% floor enforced)                                 |
+| Tests / coverage      | 41 tests; 100% statements, lines and functions; 98.7% branches (80% floor enforced)                                 |
 | End-to-end            | 1 Playwright flow (add, reload, complete, delete) against the production build, with all non-local requests aborted |
 | Lint / types / format | ESLint, `tsc -b` strict and Prettier clean                                                                          |
 | Timezones             | Test suite passes under UTC, Pacific/Auckland and America/Los_Angeles                                               |
-| Accessibility         | Keyboard and label semantics reviewed in code and covered by tests; no automated audit (Lighthouse) run             |
-
-GitHub Actions currently does not start jobs on this account (billing), so these are local results.
+| Accessibility         | Lighthouse mobile accessibility 100 (local, 2026-12-02); keyboard and label semantics covered by tests              |
 
 ## Built with agents
 
@@ -117,7 +120,7 @@ npm run demo:gif   # regenerate docs/demo.gif and docs/screenshots
 
 - No backend: data lives in one browser and ids come from `Date.now()`, so two tasks created in the same millisecond would collide.
 - Task cards are plain list items; only their delete button and completed checkbox are interactive.
-- A full accessibility audit and Lighthouse numbers have not been run.
+- No manual screen-reader audit has been done.
 - Major dependency upgrades (Vite, React tooling) are left for a separate reviewed change.
 
 ## Pull request history

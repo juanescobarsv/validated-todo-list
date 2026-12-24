@@ -90,7 +90,9 @@ describe("App", () => {
     const user = userEvent.setup();
     render(<App />);
     await addTask(user, { name: "Write the report", assignee: "Ada Lovelace" });
+    await screen.findByRole("heading", { name: "Write the report" });
     await addTask(user, { name: "Deploy service", assignee: "Grace Hopper" });
+    await screen.findByRole("heading", { name: "Deploy service" });
     const search = screen.getByPlaceholderText("Search by name or assignee:");
     await user.type(search, "GRACE");
     expect(
@@ -146,6 +148,30 @@ describe("App", () => {
     localStorage.setItem("tasks", '{"a":1}');
     render(<App />);
     expect(screen.getByText("No tasks found!")).toBeInTheDocument();
+  });
+
+  it("drops malformed stored tasks and keeps the valid ones, even when overdue", () => {
+    localStorage.setItem(
+      "tasks",
+      JSON.stringify([
+        {},
+        null,
+        {
+          id: "1",
+          taskName: "Overdue but valid",
+          priority: "Low",
+          storyPoints: 3,
+          assignee: "Grace Hopper",
+          dueDate: isoDate(-30),
+          completed: false,
+        },
+      ])
+    );
+    render(<App />);
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
+    expect(
+      screen.getByRole("heading", { name: "Overdue but valid" })
+    ).toBeInTheDocument();
   });
 
   it("marks invalid fields and links them to their error message", async () => {

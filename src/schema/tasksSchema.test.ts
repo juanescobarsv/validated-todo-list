@@ -54,8 +54,36 @@ describe("tasksSchema", () => {
       "Assignee is required."
     );
     expect(messageFor({ ...valid(), assignee: "R2-D2" }, "assignee")).toBe(
-      "Assignee must contain only letters and spaces."
+      "Assignee can only contain letters, spaces, hyphens, apostrophes and periods."
     );
+  });
+
+  it.each(["José Núñez", "Miles O'Brien", "Anne-Marie", "J. R. R. Tolkien"])(
+    "accepts assignee %j",
+    (assignee) => {
+      expect(tasksSchema.parse({ ...valid(), assignee }).assignee).toBe(
+        assignee
+      );
+    }
+  );
+
+  it("rejects values made only of whitespace", () => {
+    expect(
+      messageFor({ ...valid(), taskName: " ".repeat(10) }, "taskName")
+    ).toBe("Task Name must be at least 5 characters.");
+    expect(messageFor({ ...valid(), assignee: "    " }, "assignee")).toBe(
+      "Assignee is required."
+    );
+  });
+
+  it("trims the task name and the assignee", () => {
+    const task = tasksSchema.parse({
+      ...valid(),
+      taskName: "  Write the report ",
+      assignee: " Ada Lovelace  ",
+    });
+    expect(task.taskName).toBe("Write the report");
+    expect(task.assignee).toBe("Ada Lovelace");
   });
 
   it("rejects an empty due date", () => {
@@ -101,7 +129,10 @@ describe("tasksSchema", () => {
     );
   });
 
-  it.each(["R2D2", "Ada1", ""])("rejects assignee %j", (assignee) => {
-    expect(messageFor({ ...valid(), assignee }, "assignee")).toBeDefined();
-  });
+  it.each(["R2D2", "Ada1", "", "-", "..."])(
+    "rejects assignee %j",
+    (assignee) => {
+      expect(messageFor({ ...valid(), assignee }, "assignee")).toBeDefined();
+    }
+  );
 });

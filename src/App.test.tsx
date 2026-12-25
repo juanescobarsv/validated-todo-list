@@ -215,6 +215,20 @@ describe("App", () => {
     ).toHaveFocus();
   });
 
+  it("announces nothing when another tab already deleted the task", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem("tasks", JSON.stringify([savedTask("1", "Shared")]));
+    render(<App />);
+    await user.click(screen.getByRole("button", { name: "Delete Shared" }));
+    act(() => {
+      localStorage.setItem("tasks", "[]");
+      window.dispatchEvent(new StorageEvent("storage", { key: "tasks" }));
+    });
+    await user.click(screen.getByRole("button", { name: "Yes, Delete" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Task deleted/)).not.toBeInTheDocument();
+  });
+
   it("starts empty when localStorage holds corrupt data", () => {
     localStorage.setItem("tasks", "{not json");
     render(<App />);

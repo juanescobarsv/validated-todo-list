@@ -32,8 +32,9 @@ function App() {
   const listHeadingRef = useRef<HTMLHeadingElement>(null);
 
   const announce = (action: string, id: string) => {
-    const name = tasks.find((task) => task.id === id)?.taskName;
-    setAnnouncement(`${action}: ${name}`);
+    // Another tab may have deleted the task in the meantime.
+    const task = tasks.find((item) => item.id === id);
+    if (task) setAnnouncement(`${action}: ${task.taskName}`);
   };
 
   const onSubmit = (data: TaskFormData) => {

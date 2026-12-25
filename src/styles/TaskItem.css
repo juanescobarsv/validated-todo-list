@@ -19,6 +19,12 @@
   background-color: #b1f1b1;
 }
 
+/* A long name without spaces wraps instead of pushing the buttons out of the card. */
+.task-item > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .task-item h3 {
   margin: 0 0 8px 0;
   color: #34495e;

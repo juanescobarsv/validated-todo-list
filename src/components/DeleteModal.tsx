@@ -26,7 +26,8 @@ const DeleteModal = ({
     cancelRef.current?.focus();
     return () => {
       // A confirmed delete has removed the button that opened the dialog.
-      (opener?.isConnected ? opener : fallback)?.focus();
+      // The fallback can be far up a long list; the page stays where the user is.
+      (opener?.isConnected ? opener : fallback)?.focus({ preventScroll: true });
     };
   }, [visible, fallbackFocusRef]);
 

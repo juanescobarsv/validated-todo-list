@@ -115,3 +115,34 @@ test("deleting or completing a task moves focus to the list heading and is annou
   expect(await activeText(page)).toBe("Task List: Pending");
   await expect(announcement).toHaveText(`Task completed: ${SECOND}`);
 });
+
+test("removing a task far down a long list does not scroll the page", async ({
+  page,
+}) => {
+  await page.evaluate(
+    (tasks) => localStorage.setItem("tasks", JSON.stringify(tasks)),
+    Array.from({ length: 30 }, (_, i) =>
+      task(String(i), `Long list task ${i + 1}`, "Low")
+    )
+  );
+  await page.reload();
+  const scrollY = () => page.evaluate(() => window.scrollY);
+  const heading = page.getByRole("heading", { name: "Task List: Pending" });
+
+  const remove = page.getByRole("button", { name: "Delete Long list task 20" });
+  await remove.scrollIntoViewIfNeeded();
+  const before = await scrollY();
+  expect(before).toBeGreaterThan(1000);
+  await remove.click();
+  await page.getByRole("button", { name: "Yes, Delete" }).click();
+  await expect(page.getByRole("listitem")).toHaveCount(29);
+  await expect(heading).toBeFocused();
+  expect(await scrollY()).toBe(before);
+
+  await page
+    .getByRole("checkbox", { name: "Completed: Long list task 19" })
+    .click();
+  await expect(page.getByRole("listitem")).toHaveCount(28);
+  await expect(heading).toBeFocused();
+  expect(await scrollY()).toBe(before);
+});

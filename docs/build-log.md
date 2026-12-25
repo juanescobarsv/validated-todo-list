@@ -62,7 +62,7 @@ README rewritten (At a glance, measured results, key decisions, trade-offs, run-
 ## PR: accessibility fixes (2026-12-24)
 
 - The delete dialog said `aria-modal` but Tab went to the form behind it. It is now a native `<dialog>` opened with `showModal()`, which makes the page behind it inert.
-- Deleting or completing a task removed the focused control and dropped focus to the page body. Focus now goes to the list heading, and a `role="status"` line says what happened (also after adding a task).
+- Deleting or completing a task removed the focused control and dropped focus to the page body. Focus now goes to the list heading without scrolling the page, and a `role="status"` line says what happened (also after adding a task).
 - Each Delete button and Completed checkbox carries its task's name; the page has a `<main>` landmark.
 - Contrast: error text and all four priority labels are darker, and completed tasks use a solid pale green instead of 70% opacity, which had also faded their text.
 - New e2e tests run axe on four states at two widths and walk the dialog by keyboard. They failed before the fix. jsdom has no `showModal()`, so the unit tests use a small stand-in from `src/test/setup.ts`.

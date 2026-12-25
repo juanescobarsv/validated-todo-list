@@ -69,7 +69,7 @@ function App() {
   const handleToggleComplete = (id: string) => {
     announce(showCompleted ? "Task moved to pending" : "Task completed", id);
     // The task leaves this view and takes its checkbox with it.
-    listHeadingRef.current?.focus();
+    listHeadingRef.current?.focus({ preventScroll: true });
     setTasks((prev) =>
       prev.map((task) =>
         task.id === id ? { ...task, completed: !task.completed } : task

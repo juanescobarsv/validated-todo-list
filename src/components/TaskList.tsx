@@ -1,8 +1,10 @@
+import type { RefObject } from "react";
 import type { Task } from "../schema/tasksSchema";
 import TaskItem from "./TaskItem";
 
 interface TaskListProps {
   tasks: Task[];
+  headingRef: RefObject<HTMLHeadingElement | null>;
   searchTerm: string;
   setSearchTerm: (term: string) => void;
   showCompleted: boolean;
@@ -13,6 +15,7 @@ interface TaskListProps {
 
 const TaskList = ({
   tasks,
+  headingRef,
   searchTerm,
   setSearchTerm,
   showCompleted,
@@ -22,7 +25,9 @@ const TaskList = ({
 }: TaskListProps) => {
   return (
     <div className="task-list-section">
-      <h2>{showCompleted ? "Task List: Completed" : "Task List: Pending"}</h2>
+      <h2 ref={headingRef} tabIndex={-1}>
+        {showCompleted ? "Task List: Completed" : "Task List: Pending"}
+      </h2>
       <div className="search-and-filter">
         <input
           type="text"

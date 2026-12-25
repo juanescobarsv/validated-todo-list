@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { storedTaskSchema, tasksSchema } from "./schema/tasksSchema";
@@ -43,6 +43,13 @@ function App() {
   const [showCompleted, setShowCompleted] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [taskIdToDelete, setTaskIdToDelete] = useState<string | null>(null);
+  const [announcement, setAnnouncement] = useState("");
+  const listHeadingRef = useRef<HTMLHeadingElement>(null);
+
+  const announce = (action: string, id: string) => {
+    const name = tasks.find((task) => task.id === id)?.taskName;
+    setAnnouncement(`${action}: ${name}`);
+  };
 
   useEffect(() => {
     localStorage.setItem("tasks", JSON.stringify(tasks));
@@ -55,10 +62,14 @@ function App() {
       completed: false,
     };
     setTasks((prev) => [...prev, newTask]);
+    setAnnouncement(`Task added: ${newTask.taskName}`);
     reset();
   };
 
   const handleToggleComplete = (id: string) => {
+    announce(showCompleted ? "Task moved to pending" : "Task completed", id);
+    // The task leaves this view and takes its checkbox with it.
+    listHeadingRef.current?.focus();
     setTasks((prev) =>
       prev.map((task) =>
         task.id === id ? { ...task, completed: !task.completed } : task
@@ -78,6 +89,7 @@ function App() {
 
   const confirmDeleteTask = () => {
     if (taskIdToDelete) {
+      announce("Task deleted", taskIdToDelete);
       setTasks((prev) => prev.filter((task) => task.id !== taskIdToDelete));
       closeDeleteConfirmModal();
     }
@@ -94,7 +106,7 @@ function App() {
   });
 
   return (
-    <div className="container">
+    <main className="container">
       <h1>Validated Todo List</h1>
       <TaskForm
         onSubmit={onSubmit}
@@ -103,6 +115,7 @@ function App() {
         handleSubmit={handleSubmit}
       />
       <TaskList
+        headingRef={listHeadingRef}
         tasks={filteredTasks}
         searchTerm={searchTerm}
         setSearchTerm={setSearchTerm}
@@ -115,8 +128,12 @@ function App() {
         visible={showConfirmModal}
         onConfirm={confirmDeleteTask}
         onCancel={closeDeleteConfirmModal}
+        fallbackFocusRef={listHeadingRef}
       />
-    </div>
+      <p role="status" className="visually-hidden">
+        {announcement}
+      </p>
+    </main>
   );
 }
 

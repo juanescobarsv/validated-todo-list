@@ -40,14 +40,16 @@ test("add, persist, complete and delete a task", async ({ page }) => {
     page.getByRole("heading", { name: "Write the report" })
   ).toBeVisible();
 
-  await page.getByRole("checkbox", { name: "Completed", exact: true }).click();
+  await page
+    .getByRole("checkbox", { name: "Completed: Write the report" })
+    .click();
   await expect(page.getByText("No tasks found!")).toBeVisible();
   await page.getByRole("checkbox", { name: "Show Completed Tasks" }).check();
   await expect(
     page.getByRole("heading", { name: "Write the report" })
   ).toBeVisible();
 
-  await page.getByRole("button", { name: "Delete" }).click();
+  await page.getByRole("button", { name: "Delete Write the report" }).click();
   await page.getByRole("button", { name: "Yes, Delete" }).click();
   await expect(page.getByText("No tasks found!")).toBeVisible();
 

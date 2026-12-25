@@ -8,6 +8,10 @@ async function addTask(
   user: ReturnType<typeof userEvent.setup>,
   overrides: { name?: string; assignee?: string; date?: string } = {}
 ) {
+  // user-event keeps the old text of an input after a native form.reset(), which React Hook Form
+  // calls; a browser does not (see tests/e2e). Clearing first puts it back in step.
+  for (const label of ["Task Name:", /Story Points/, "Assignee:", "Due Date:"])
+    await user.clear(screen.getByLabelText(label));
   await user.type(
     screen.getByLabelText("Task Name:"),
     overrides.name ?? "Write the report"

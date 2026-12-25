@@ -53,3 +53,23 @@ test("add, persist, complete and delete a task", async ({ page }) => {
 
   expect(external).toEqual([]);
 });
+
+test("the form is empty after a submit, so a second task can be typed", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (const name of ["Write the report", "Deploy service"]) {
+    // Real key presses: fill() would replace leftover text and hide a failed reset.
+    await page.getByLabel("Task Name:").pressSequentially(name);
+    await page.getByLabel("Priority:").selectOption("High");
+    await page.getByLabel(/Story Points/).pressSequentially("5");
+    await page.getByLabel("Assignee:").pressSequentially("Ada Lovelace");
+    await page.getByLabel("Due Date:").fill(isoDate(2));
+    await page.getByRole("button", { name: "Add Task" }).click();
+    await expect(
+      page.getByRole("heading", { name, exact: true })
+    ).toBeVisible();
+    await expect(page.getByLabel("Task Name:")).toHaveValue("");
+  }
+  await expect(page.getByRole("listitem")).toHaveCount(2);
+});

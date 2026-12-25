@@ -82,7 +82,7 @@ All state lives in `App`; there is no backend. See [docs/decisions.md](docs/deci
 | Metric                | Value (from real runs, 2026-12-24)                                                                                  |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Tests / coverage      | 42 tests; 100% statements, lines and functions; 96.55% branches (80% floor enforced)                                 |
-| End-to-end            | 1 Playwright flow (add, reload, complete, delete) against the production build, with all non-local requests aborted |
+| End-to-end            | 2 Playwright flows (including add, reload, complete, delete) against the production build, with all non-local requests aborted |
 | Lint / types / format | ESLint, `tsc -b` strict and Prettier clean                                                                          |
 | Timezones             | Test suite passes under UTC, Pacific/Auckland and America/Los_Angeles                                               |
 | Accessibility         | Lighthouse mobile accessibility 100 (local, 2026-12-02); keyboard and label semantics covered by tests              |

@@ -16,7 +16,7 @@ Static fallback: [docs/screenshots/task-list.png](docs/screenshots/task-list.png
 - **Problem it solves:** Shows how to keep form validation rules in one declarative schema, with clear inline errors, instead of scattered conditionals.
 - **Key capabilities:** schema-validated task form, pending and completed views, search by name or assignee, delete confirmation dialog, persistence in the browser.
 - **Tech stack:** React 19, TypeScript (strict), Vite 6, React Hook Form 7, Zod 4, plain CSS, Vitest 5, Testing Library, Playwright, ESLint, Prettier, npm.
-- **Results (measured, 2026-12-24):** 53 unit and component tests passing; 100% statement/line/function and 96.05% branch coverage; 10 Playwright end-to-end tests on the production build; production bundle 364 kB JS (113 kB gzip). Reproduce with `npm run test:coverage`, `npm run test:e2e` and `npm run build`.
+- **Results (measured, 2026-12-25):** 54 unit and component tests passing; 100% statement/line/function and 96.15% branch coverage; 12 Playwright end-to-end tests on the production build; production bundle 364 kB JS (113 kB gzip). Reproduce with `npm run test:coverage`, `npm run test:e2e` and `npm run build`.
 - **Status and version:** 1.0.0, 2026-12-02.
 - **CI:** GitHub Actions runs format, lint, types, coverage, build and e2e on every push to `main` and every pull request.
 - **Data:** Local only. Tasks live in the browser's `localStorage`; nothing is sent anywhere.
@@ -81,13 +81,13 @@ flowchart LR
 
 ## Quality
 
-| Metric                | Value (from real runs, 2026-12-24)                                                                                       |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Tests / coverage      | 53 tests; 100% statements, lines and functions; 96.05% branches (80% floor enforced)                                     |
-| End-to-end            | 10 Playwright tests against the production build: 2 task flows, 3 storage tests, 2 axe checks and 3 focus tests          |
-| Lint / types / format | ESLint, `tsc -b` strict and Prettier clean                                                                               |
-| Timezones             | Test suite passes under UTC, Pacific/Auckland and America/Los_Angeles                                                    |
-| Accessibility         | axe-core finds no violation in the list, form errors, dialog and completed view at 1440 and 390 px (part of the e2e run) |
+| Metric                | Value (from real runs, 2026-12-25)                                                                                                        |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Tests / coverage      | 54 tests; 100% statements, lines and functions; 96.15% branches (80% floor enforced)                                                      |
+| End-to-end            | 12 Playwright tests against the production build: 2 task flows, 3 storage tests, 2 axe checks, 3 focus tests and 2 long-name layout tests |
+| Lint / types / format | ESLint, `tsc -b` strict and Prettier clean                                                                                                |
+| Timezones             | Test suite passes under UTC, Pacific/Auckland and America/Los_Angeles                                                                     |
+| Accessibility         | axe-core finds no violation in the list, form errors, dialog and completed view at 1440 and 390 px (part of the e2e run)                  |
 
 ## Built with agents
 

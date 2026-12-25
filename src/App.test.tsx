@@ -111,6 +111,26 @@ describe("App", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("ignores spaces around the search text", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await addTask(user, { name: "Buy some milk", assignee: "Ada Lovelace" });
+    await screen.findByRole("heading", { name: "Buy some milk" });
+    const search = screen.getByPlaceholderText("Search by name or assignee:");
+    await user.type(search, " milk ");
+    expect(search).toHaveValue(" milk ");
+    expect(
+      screen.getByRole("heading", { name: "Buy some milk" })
+    ).toBeInTheDocument();
+    await user.clear(search);
+    await user.type(search, "ada ");
+    expect(
+      screen.getByRole("heading", { name: "Buy some milk" })
+    ).toBeInTheDocument();
+    await user.type(search, "x");
+    expect(screen.getByText("No tasks found!")).toBeInTheDocument();
+  });
+
   it("asks for confirmation before deleting, and cancel keeps the task", async () => {
     const user = userEvent.setup();
     render(<App />);

@@ -83,10 +83,12 @@ function App() {
     }
   };
 
+  // Phone keyboards often add a space after a word.
+  const needle = searchTerm.trim().toLowerCase();
   const filteredTasks = tasks.filter((task) => {
     const matchesSearch =
-      task.taskName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      task.assignee.toLowerCase().includes(searchTerm.toLowerCase());
+      task.taskName.toLowerCase().includes(needle) ||
+      task.assignee.toLowerCase().includes(needle);
     const matchesCompletion = showCompleted ? task.completed : !task.completed;
     return matchesSearch && matchesCompletion;
   });

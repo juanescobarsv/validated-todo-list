@@ -48,3 +48,7 @@ README rewritten (At a glance, measured results, key decisions, trade-offs, run-
 - React Hook Form stays locked at 7.56.4: with 7.94.0 the unit test that adds two tasks in a row fails on the second one. Not investigated further.
 - `npm audit`: 0 in production dependencies; 13 left in dev tooling, which need major upgrades.
 - One name everywhere: Validated Todo List. Internal agent protocol files removed. GitHub Actions runs again, so the notes that said otherwise are gone.
+
+## PR: second audit pass, as a visitor (2026-12-24)
+
+- The search ignores spaces around the text. Phone keyboards often add one after a word, and "milk " found nothing. The new test failed before the fix. Tests: 42 unit, 1 e2e.

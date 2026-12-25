@@ -32,6 +32,13 @@ h1 {
   border-radius: 8px;
 }
 
+.storage-notice {
+  padding: 10px 15px;
+  border: 1px solid #b45309;
+  border-radius: 4px;
+  background-color: #fff7e6;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

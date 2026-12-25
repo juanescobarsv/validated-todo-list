@@ -67,3 +67,12 @@ README rewritten (At a glance, measured results, key decisions, trade-offs, run-
 - Contrast: error text and all four priority labels are darker, and completed tasks use a solid pale green instead of 70% opacity, which had also faded their text.
 - New e2e tests run axe on four states at two widths and walk the dialog by keyboard. They failed before the fix. jsdom has no `showModal()`, so the unit tests use a small stand-in from `src/test/setup.ts`.
 - Not tested: screen readers, Safari and Firefox.
+
+## PR: code review fixes (2026-12-24)
+
+- Two open tabs deleted each other's tasks, and a stored task that the schema rejects was erased on page load. Both came from saving the whole list on load and after every change. See ADR-005.
+- With storage blocked the page was blank, and with storage full adding a task blanked it. Both now show a message and keep working.
+- The stored priority is any text, so renaming a priority in the form does not hide old tasks.
+- Adding a task clears the search and leaves the completed view; before, the new task could be hidden.
+- A year with five digits is rejected.
+- Tests: 53 unit, 10 e2e. The new tests failed before the fixes. Also covered now: the `completed` class.

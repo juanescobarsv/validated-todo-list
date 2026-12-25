@@ -97,6 +97,7 @@ const TaskForm = ({
           <input
             id="dueDate"
             type="date"
+            max="9999-12-31"
             aria-invalid={errors.dueDate ? true : undefined}
             aria-describedby={errors.dueDate ? "dueDate-error" : undefined}
             {...register("dueDate")}

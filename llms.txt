@@ -7,5 +7,5 @@ Repository (public): https://github.com/juanescobarsv/validated-todo-list
 Live demo: https://react-todo-list-challenge-ashy.vercel.app
 Stack: React 19, TypeScript (strict), Vite 6, React Hook Form 7, Zod 4, Vitest 5, Testing Library, Playwright, ESLint, Prettier.
 Features: validated task form (name, priority, story points, assignee, due date), pending/completed views, search by name or assignee, delete confirmation dialog, localStorage persistence.
-Results (2026-12-24): 43 unit/component tests, 100% statement and line coverage, 96.66% branch coverage; 7 Playwright e2e tests on the production build, including axe checks.
+Results (2026-12-24): 53 unit/component tests, 100% statement and line coverage, 96.05% branch coverage; 10 Playwright e2e tests on the production build, including axe checks.
 Key docs: README.md, docs/build-log.md, docs/decisions.md

@@ -86,6 +86,12 @@ describe("tasksSchema", () => {
     expect(task.assignee).toBe("Ada Lovelace");
   });
 
+  it("rejects a year with five digits", () => {
+    expect(messageFor({ ...valid(), dueDate: "20277-12-01" }, "dueDate")).toBe(
+      "Due Date must be a valid date in the future."
+    );
+  });
+
   it("rejects an empty due date", () => {
     expect(messageFor({ ...valid(), dueDate: "" }, "dueDate")).toBeDefined();
   });

@@ -52,3 +52,9 @@ README rewritten (At a glance, measured results, key decisions, trade-offs, run-
 ## PR: second audit pass, as a visitor (2026-12-24)
 
 - The search ignores spaces around the text. Phone keyboards often add one after a word, and "milk " found nothing. The new test failed before the fix. Tests: 42 unit, 1 e2e.
+
+## Dependency update (2026-12-24)
+
+- In-range updates, TypeScript 5.9, Vitest 3 to 5 and jest-dom 6 to 8. `npm audit`: 13 advisories to 0.
+- React Hook Form 7.56 to 7.94. The unit test that adds two tasks in a row failed because recent versions call the native `form.reset()`, and user-event keeps the old text of an input after that call; the same happens on a plain form without React Hook Form. The test helper now clears each input first, and a new e2e test types two tasks with real key presses in Chromium.
+- Left for a separate change: Vite 8 with `@vitejs/plugin-react` 6, ESLint 10, `@hookform/resolvers` 7, `eslint-plugin-react-hooks` 7.

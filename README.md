@@ -16,7 +16,7 @@ Static fallback: [docs/screenshots/task-list.png](docs/screenshots/task-list.png
 - **Problem it solves:** Shows how to keep form validation rules in one declarative schema, with clear inline errors, instead of scattered conditionals.
 - **Key capabilities:** schema-validated task form, pending and completed views, search by name or assignee, delete confirmation dialog, persistence in the browser.
 - **Tech stack:** React 19, TypeScript (strict), Vite 6, React Hook Form 7, Zod 4, plain CSS, Vitest 5, Testing Library, Playwright, ESLint, Prettier, npm.
-- **Results (measured, 2026-12-24):** 43 unit and component tests passing; 100% statement/line/function and 96.66% branch coverage; 7 Playwright end-to-end tests on the production build; production bundle 362 kB JS (112 kB gzip). Reproduce with `npm run test:coverage`, `npm run test:e2e` and `npm run build`.
+- **Results (measured, 2026-12-24):** 53 unit and component tests passing; 100% statement/line/function and 96.05% branch coverage; 10 Playwright end-to-end tests on the production build; production bundle 364 kB JS (113 kB gzip). Reproduce with `npm run test:coverage`, `npm run test:e2e` and `npm run build`.
 - **Status and version:** 1.0.0, 2026-12-02.
 - **CI:** GitHub Actions runs format, lint, types, coverage, build and e2e on every push to `main` and every pull request.
 - **Data:** Local only. Tasks live in the browser's `localStorage`; nothing is sent anywhere.
@@ -38,7 +38,9 @@ A small task manager is a good place to practise form handling: five fields with
 - Separate pending and completed views with a toggle.
 - Search by task name or assignee, case-insensitive.
 - Confirmation dialog before deleting; Tab stays inside it, Escape cancels and focus returns to where it was.
-- Tasks survive page reloads (stored in `localStorage`; stored tasks are checked against a schema and malformed ones are dropped).
+- Tasks survive page reloads (stored in `localStorage`) and stay in step between open tabs.
+- Stored tasks are checked against a schema. Unreadable ones are not shown, but they stay in storage and the page says so.
+- If the browser blocks storage or it is full, the page keeps working and says that the latest changes are not saved.
 
 ## Screenshots
 
@@ -55,15 +57,15 @@ flowchart LR
   Form[TaskForm: React Hook Form] -->|values| Schema[Zod tasksSchema]
   Schema -->|valid Task| App[App state]
   Schema -->|errors| Form
-  App -->|write on change| LS[(localStorage)]
-  LS -->|read on load| Stored[Zod storedTaskSchema]
+  App -->|apply each change to the stored list| LS[(localStorage)]
+  LS -->|read on load and on changes in other tabs| Stored[Zod storedTaskSchema]
   Stored -->|valid tasks| App
   App --> List[TaskList / TaskItem]
   List -->|delete| Modal[DeleteModal]
   Modal -->|confirm| App
 ```
 
-All state lives in `App`; there is no backend. See [docs/decisions.md](docs/decisions.md).
+`useStoredTasks` holds the list and its storage, `App` the rest of the state; there is no backend. See [docs/decisions.md](docs/decisions.md).
 
 ## Key decisions: why X over Y
 
@@ -81,8 +83,8 @@ All state lives in `App`; there is no backend. See [docs/decisions.md](docs/deci
 
 | Metric                | Value (from real runs, 2026-12-24)                                                                                       |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Tests / coverage      | 43 tests; 100% statements, lines and functions; 96.66% branches (80% floor enforced)                                     |
-| End-to-end            | 7 Playwright tests against the production build: 2 task flows, 2 axe checks and 3 focus tests                            |
+| Tests / coverage      | 53 tests; 100% statements, lines and functions; 96.05% branches (80% floor enforced)                                     |
+| End-to-end            | 10 Playwright tests against the production build: 2 task flows, 3 storage tests, 2 axe checks and 3 focus tests          |
 | Lint / types / format | ESLint, `tsc -b` strict and Prettier clean                                                                               |
 | Timezones             | Test suite passes under UTC, Pacific/Auckland and America/Los_Angeles                                                    |
 | Accessibility         | axe-core finds no violation in the list, form errors, dialog and completed view at 1440 and 390 px (part of the e2e run) |

@@ -32,9 +32,15 @@ export const tasksSchema = z.object({
       message:
         "Assignee can only contain letters, spaces, hyphens, apostrophes and periods.",
     }),
-  dueDate: z.string().refine((dateString) => dateString >= todayLocalIso(), {
-    message: "Due Date must be a valid date in the future.",
-  }),
+  // Dates are compared as text, which only works with a four-digit year.
+  dueDate: z
+    .string()
+    .refine(
+      (date) => /^\d{4}-\d\d-\d\d$/.test(date) && date >= todayLocalIso(),
+      {
+        message: "Due Date must be a valid date in the future.",
+      }
+    ),
 });
 
 export type TaskFormInput = z.input<typeof tasksSchema>;
@@ -47,7 +53,7 @@ export type TaskFormData = z.output<typeof tasksSchema>;
 export const storedTaskSchema = z.object({
   id: z.string(),
   taskName: z.string(),
-  priority: tasksSchema.shape.priority,
+  priority: z.string(),
   storyPoints: z.number(),
   assignee: z.string(),
   dueDate: z.string(),

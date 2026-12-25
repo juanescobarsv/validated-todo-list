@@ -1,7 +1,8 @@
-import { describe, expect, it } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
+import type { Task } from "./schema/tasksSchema";
 import { isoDate } from "./test/dates";
 
 async function addTask(
@@ -29,7 +30,22 @@ async function addTask(
   await user.click(screen.getByRole("button", { name: "Add Task" }));
 }
 
+const savedTask = (id: string, taskName: string) => ({
+  id,
+  taskName,
+  priority: "Low",
+  storyPoints: 3,
+  assignee: "Grace Hopper",
+  dueDate: isoDate(1),
+  completed: false,
+});
+
+const storedTasks = () =>
+  JSON.parse(localStorage.getItem("tasks") ?? "[]") as Task[];
+
 describe("App", () => {
+  afterEach(() => vi.restoreAllMocks());
+
   it("shows validation errors and adds nothing for an empty form", async () => {
     const user = userEvent.setup();
     render(<App />);
@@ -87,6 +103,7 @@ describe("App", () => {
     expect(
       screen.getByRole("heading", { name: "Task List: Completed" })
     ).toBeInTheDocument();
+    expect(screen.getByRole("listitem")).toHaveClass("completed");
     expect(
       screen.getByRole("heading", { name: "Write the report" })
     ).toBeInTheDocument();
@@ -210,7 +227,7 @@ describe("App", () => {
     expect(screen.getByText("No tasks found!")).toBeInTheDocument();
   });
 
-  it("drops malformed stored tasks and keeps the valid ones, even when overdue", () => {
+  it("hides malformed stored tasks and shows the valid ones, even when overdue", () => {
     localStorage.setItem(
       "tasks",
       JSON.stringify([
@@ -232,6 +249,153 @@ describe("App", () => {
     expect(
       screen.getByRole("heading", { name: "Overdue but valid" })
     ).toBeInTheDocument();
+  });
+
+  it("leaves storage untouched on load, even when some of it is unreadable", () => {
+    for (const raw of [
+      JSON.stringify([
+        savedTask("1", "Readable"),
+        { id: "2", storyPoints: "5" },
+      ]),
+      '[{"id":"1"',
+      '{"a":1}',
+    ]) {
+      localStorage.setItem("tasks", raw);
+      const { unmount } = render(<App />);
+      expect(localStorage.getItem("tasks")).toBe(raw);
+      expect(localStorage).toHaveLength(1);
+      expect(screen.getByText(/could not be read/)).toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it("keeps an unreadable task in storage when another task is added", async () => {
+    const user = userEvent.setup();
+    const unreadable = { ...savedTask("2", "Wrong type"), storyPoints: "5" };
+    localStorage.setItem(
+      "tasks",
+      JSON.stringify([savedTask("1", "Readable"), unreadable])
+    );
+    render(<App />);
+    await addTask(user);
+    await screen.findByRole("heading", { name: "Write the report" });
+    const stored = storedTasks();
+    expect(stored).toHaveLength(3);
+    expect(stored).toContainEqual(unreadable);
+  });
+
+  it("copies an unreadable list to a backup key before replacing it", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem("tasks", '[{"id":"1"');
+    render(<App />);
+    await addTask(user);
+    await screen.findByRole("heading", { name: "Write the report" });
+    expect(storedTasks()).toHaveLength(1);
+    const backups = Object.keys(localStorage).filter((key) =>
+      key.startsWith("tasks-backup-")
+    );
+    expect(backups).toHaveLength(1);
+    expect(localStorage.getItem(backups[0])).toBe('[{"id":"1"');
+  });
+
+  it("shows a stored task whose priority the form no longer offers", () => {
+    localStorage.setItem(
+      "tasks",
+      JSON.stringify([
+        { ...savedTask("1", "Old priority"), priority: "Blocker" },
+      ])
+    );
+    render(<App />);
+    expect(screen.getByRole("listitem")).toHaveTextContent("Blocker");
+  });
+
+  it("shows a change made in another tab", () => {
+    render(<App />);
+    localStorage.setItem(
+      "tasks",
+      JSON.stringify([savedTask("9", "Other tab")])
+    );
+    act(() => {
+      window.dispatchEvent(new StorageEvent("storage", { key: "tasks" }));
+    });
+    expect(
+      screen.getByRole("heading", { name: "Other tab" })
+    ).toBeInTheDocument();
+  });
+
+  it("adds to what is in storage, even before the other tab's event arrives", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    localStorage.setItem(
+      "tasks",
+      JSON.stringify([savedTask("9", "Other tab")])
+    );
+    await addTask(user);
+    await screen.findByRole("heading", { name: "Write the report" });
+    expect(storedTasks().map((task) => task.taskName)).toEqual([
+      "Other tab",
+      "Write the report",
+    ]);
+  });
+
+  it("works without storage and says that nothing is saved", async () => {
+    const user = userEvent.setup();
+    const denied = () => {
+      throw new DOMException("Access is denied", "SecurityError");
+    };
+    vi.spyOn(window, "localStorage", "get").mockImplementation(denied);
+    render(<App />);
+    await addTask(user, { name: "Write the report" });
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Could not save"
+    );
+    await addTask(user, { name: "Deploy service" });
+    await screen.findByRole("heading", { name: "Deploy service" });
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+  });
+
+  it("keeps a task it could not save and saves it with the next change", async () => {
+    const user = userEvent.setup();
+    localStorage.setItem(
+      "tasks",
+      JSON.stringify([savedTask("1", "Saved one")])
+    );
+    const full = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new DOMException("Full", "QuotaExceededError");
+      });
+    render(<App />);
+    await addTask(user);
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Could not save"
+    );
+    expect(screen.getAllByRole("listitem")).toHaveLength(2);
+    expect(storedTasks()).toHaveLength(1);
+
+    full.mockRestore();
+    await user.click(
+      screen.getByRole("checkbox", { name: "Completed: Saved one" })
+    );
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(
+      storedTasks().map((task) => [task.taskName, task.completed])
+    ).toEqual([
+      ["Saved one", true],
+      ["Write the report", false],
+    ]);
+  });
+
+  it("clears the search and the completed view so that a new task is visible", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.type(screen.getByLabelText("Search tasks"), "nothing");
+    await user.click(screen.getByLabelText("Show Completed Tasks"));
+    await addTask(user);
+    expect(
+      await screen.findByRole("heading", { name: "Write the report" })
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Search tasks")).toHaveValue("");
   });
 
   it("marks invalid fields and links them to their error message", async () => {

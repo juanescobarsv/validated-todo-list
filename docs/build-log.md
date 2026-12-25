@@ -76,3 +76,9 @@ README rewritten (At a glance, measured results, key decisions, trade-offs, run-
 - Adding a task clears the search and leaves the completed view; before, the new task could be hidden.
 - A year with five digits is rejected.
 - Tests: 53 unit, 10 e2e. The new tests failed before the fixes. Also covered now: the `completed` class.
+
+## PR: two small bugs (2026-12-25)
+
+- Confirming a delete after another tab had already deleted the task announced "Task deleted: undefined" to screen readers.
+- A long assignee without spaces pushed the Delete button out of its card. The text now wraps.
+- Tests: 54 unit, 12 e2e. The new tests failed before the fixes.

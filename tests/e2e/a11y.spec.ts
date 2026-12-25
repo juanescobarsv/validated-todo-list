@@ -146,3 +146,26 @@ test("removing a task far down a long list does not scroll the page", async ({
   await expect(heading).toBeFocused();
   expect(await scrollY()).toBe(before);
 });
+
+for (const width of [1440, 390]) {
+  test(`a long name without spaces stays inside its card at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(
+      (item) => {
+        localStorage.setItem("tasks", JSON.stringify([item]));
+      },
+      { ...task("1", FIRST, "Low"), assignee: "a".repeat(200) }
+    );
+    await page.reload();
+    const card = (await page.getByRole("listitem").boundingBox())!;
+    const remove = (await page
+      .getByRole("button", { name: `Delete ${FIRST}` })
+      .boundingBox())!;
+    expect(remove.x + remove.width).toBeLessThanOrEqual(card.x + card.width);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBeLessThanOrEqual(width);
+  });
+}

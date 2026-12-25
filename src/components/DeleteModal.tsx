@@ -1,58 +1,60 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 interface DeleteModalProps {
   visible: boolean;
   onConfirm: () => void;
   onCancel: () => void;
+  /** Gets focus on close when the element that opened the dialog is gone. */
+  fallbackFocusRef?: RefObject<HTMLElement | null>;
 }
 
-const DeleteModal = ({ visible, onConfirm, onCancel }: DeleteModalProps) => {
+const DeleteModal = ({
+  visible,
+  onConfirm,
+  onCancel,
+  fallbackFocusRef,
+}: DeleteModalProps) => {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
-  const onCancelRef = useRef(onCancel);
-  useEffect(() => {
-    onCancelRef.current = onCancel;
-  });
 
   useEffect(() => {
     if (!visible) return;
     const opener = document.activeElement as HTMLElement | null;
+    const fallback = fallbackFocusRef?.current;
+    // showModal() makes the page behind the dialog inert, so Tab cannot reach it.
+    dialogRef.current?.showModal();
     cancelRef.current?.focus();
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onCancelRef.current();
-    };
-    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      opener?.focus();
+      // A confirmed delete has removed the button that opened the dialog.
+      (opener?.isConnected ? opener : fallback)?.focus();
     };
-  }, [visible]);
+  }, [visible, fallbackFocusRef]);
 
   if (!visible) return null;
 
   return (
-    <div className="modal-overlay">
-      <div
-        className="modal-content"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="delete-modal-title"
-      >
-        <h3 id="delete-modal-title">Confirm Deletion</h3>
-        <p>Are you sure you want to delete this task?</p>
-        <div className="modal-actions">
-          <button className="modal-button confirm" onClick={onConfirm}>
-            Yes, Delete
-          </button>
-          <button
-            ref={cancelRef}
-            className="modal-button cancel"
-            onClick={onCancel}
-          >
-            Cancel
-          </button>
-        </div>
+    <dialog
+      ref={dialogRef}
+      className="modal-content"
+      aria-labelledby="delete-modal-title"
+      // The browser closes the dialog on Escape.
+      onClose={onCancel}
+    >
+      <h3 id="delete-modal-title">Confirm Deletion</h3>
+      <p>Are you sure you want to delete this task?</p>
+      <div className="modal-actions">
+        <button className="modal-button confirm" onClick={onConfirm}>
+          Yes, Delete
+        </button>
+        <button
+          ref={cancelRef}
+          className="modal-button cancel"
+          onClick={onCancel}
+        >
+          Cancel
+        </button>
       </div>
-    </div>
+    </dialog>
   );
 };
 

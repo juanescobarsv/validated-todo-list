@@ -77,7 +77,9 @@ describe("App", () => {
     render(<App />);
     await addTask(user);
     const item = await screen.findByRole("listitem");
-    await user.click(within(item).getByRole("checkbox", { name: "Completed" }));
+    await user.click(
+      within(item).getByRole("checkbox", { name: /^Completed/ })
+    );
     expect(screen.getByText("No tasks found!")).toBeInTheDocument();
     await user.click(
       screen.getByRole("checkbox", { name: "Show Completed Tasks" })
@@ -139,7 +141,7 @@ describe("App", () => {
     const user = userEvent.setup();
     render(<App />);
     await addTask(user);
-    await user.click(await screen.findByRole("button", { name: "Delete" }));
+    await user.click(await screen.findByRole("button", { name: /^Delete/ }));
     expect(
       screen.getByText("Are you sure you want to delete this task?")
     ).toBeInTheDocument();
@@ -154,12 +156,46 @@ describe("App", () => {
     const user = userEvent.setup();
     render(<App />);
     await addTask(user);
-    await user.click(await screen.findByRole("button", { name: "Delete" }));
+    await user.click(await screen.findByRole("button", { name: /^Delete/ }));
     await user.click(screen.getByRole("button", { name: "Yes, Delete" }));
     expect(
       screen.queryByRole("heading", { name: "Write the report" })
     ).not.toBeInTheDocument();
     expect(JSON.parse(localStorage.getItem("tasks") ?? "[]")).toHaveLength(0);
+    expect(
+      screen.getByRole("heading", { name: "Task List: Pending" })
+    ).toHaveFocus();
+  });
+
+  it("names each task's controls and announces what happened to it", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await addTask(user, { name: "Write the report" });
+    expect(
+      await screen.findByText("Task added: Write the report")
+    ).toHaveAttribute("role", "status");
+    expect(
+      screen.getByRole("button", { name: "Delete Write the report" })
+    ).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("checkbox", { name: "Completed: Write the report" })
+    );
+    expect(
+      screen.getByText("Task completed: Write the report")
+    ).toBeInTheDocument();
+    await user.click(
+      screen.getByRole("checkbox", { name: "Show Completed Tasks" })
+    );
+    await user.click(
+      screen.getByRole("checkbox", { name: "Completed: Write the report" })
+    );
+    expect(
+      screen.getByText("Task moved to pending: Write the report")
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Task List: Completed" })
+    ).toHaveFocus();
   });
 
   it("starts empty when localStorage holds corrupt data", () => {
@@ -213,7 +249,7 @@ describe("App", () => {
     const user = userEvent.setup();
     render(<App />);
     await addTask(user);
-    const deleteButton = await screen.findByRole("button", { name: "Delete" });
+    const deleteButton = await screen.findByRole("button", { name: /^Delete/ });
     await user.click(deleteButton);
     expect(
       screen.getByRole("dialog", { name: "Confirm Deletion" })

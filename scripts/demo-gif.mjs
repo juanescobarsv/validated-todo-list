@@ -94,7 +94,10 @@ try {
   await page.getByPlaceholder("Search by name or assignee:").fill("grace");
   await frame(page, 1000);
   await page.getByPlaceholder("Search by name or assignee:").fill("");
-  await page.getByRole("button", { name: "Delete" }).first().click();
+  await page
+    .getByRole("button", { name: /^Delete/ })
+    .first()
+    .click();
   await frame(page, 1200);
   await page.getByRole("button", { name: "Cancel" }).click();
   await frame(page, 800);

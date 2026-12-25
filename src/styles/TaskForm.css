@@ -56,26 +56,26 @@ button[type="submit"]:hover {
 }
 
 .error {
-  color: #dc3545;
+  color: #b02a37;
   font-size: 0.85rem;
   margin-top: 5px;
   display: block;
 }
 
 .priority-urgent {
-  color: #dc3545;
+  color: #b02a37;
   font-weight: bold;
 }
 .priority-high {
-  color: #ffc107;
+  color: #7a5600;
   font-weight: bold;
 }
 .priority-normal {
-  color: #17a2b8;
+  color: #0c5f6e;
   font-weight: bold;
 }
 .priority-low {
-  color: #28a745;
+  color: #176529;
   font-weight: bold;
 }
 

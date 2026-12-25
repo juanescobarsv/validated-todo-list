@@ -31,12 +31,17 @@ const TaskItem = ({ task, onToggle, onDelete }: TaskItemProps) => {
         <label className="checkbox-label">
           <input
             type="checkbox"
+            aria-label={`Completed: ${task.taskName}`}
             checked={task.completed}
             onChange={() => onToggle(task.id)}
           />
           Completed
         </label>
-        <button className="delete-button" onClick={() => onDelete(task.id)}>
+        <button
+          className="delete-button"
+          aria-label={`Delete ${task.taskName}`}
+          onClick={() => onDelete(task.id)}
+        >
           Delete
         </button>
       </div>

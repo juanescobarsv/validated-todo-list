@@ -58,3 +58,12 @@ README rewritten (At a glance, measured results, key decisions, trade-offs, run-
 - In-range updates, TypeScript 5.9, Vitest 3 to 5 and jest-dom 6 to 8. `npm audit`: 13 advisories to 0.
 - React Hook Form 7.56 to 7.94. The unit test that adds two tasks in a row failed because recent versions call the native `form.reset()`, and user-event keeps the old text of an input after that call; the same happens on a plain form without React Hook Form. The test helper now clears each input first, and a new e2e test types two tasks with real key presses in Chromium.
 - Left for a separate change: Vite 8 with `@vitejs/plugin-react` 6, ESLint 10, `@hookform/resolvers` 7, `eslint-plugin-react-hooks` 7.
+
+## PR: accessibility fixes (2026-12-24)
+
+- The delete dialog said `aria-modal` but Tab went to the form behind it. It is now a native `<dialog>` opened with `showModal()`, which makes the page behind it inert.
+- Deleting or completing a task removed the focused control and dropped focus to the page body. Focus now goes to the list heading, and a `role="status"` line says what happened (also after adding a task).
+- Each Delete button and Completed checkbox carries its task's name; the page has a `<main>` landmark.
+- Contrast: error text and all four priority labels are darker, and completed tasks use a solid pale green instead of 70% opacity, which had also faded their text.
+- New e2e tests run axe on four states at two widths and walk the dialog by keyboard. They failed before the fix. jsdom has no `showModal()`, so the unit tests use a small stand-in from `src/test/setup.ts`.
+- Not tested: screen readers, Safari and Firefox.
